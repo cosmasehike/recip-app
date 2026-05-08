@@ -15,13 +15,13 @@ export default function RecipeList({ recipes }) {
   return (
     <>
   
-    <div className='bg-green-900'>
+    <div>
       {recipeElements}
     </div>
 
     <button 
-    className='self-center rounded-full bg-amber-950 p-2 '
-    onClick={handleRecipeAdd} >Add Recipe</button>
+    className='self-center rounded-full bg-red-500 p-2 '
+    onClick={handleRecipeAdd}>Add Recipe</button>
     </>
   )
 }

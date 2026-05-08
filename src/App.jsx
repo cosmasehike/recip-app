@@ -33,22 +33,22 @@ function App() {
 
   function handleRecipeAdd() {
     const newRecipe = {
-      id: Date.now(),
+      id: crypto.randomUUID(),
       name: "",
       cookTime: "",
       servings: "",
       instructions: "",
-      ingredients:{
-        id:Date.now(),
+      ingredients:[{
+        id:crypto.randomUUID(),
         name: "",
         amount: ""
-      }
+      }]
     }
     setSelectedRecipeId(newRecipe.id)
     setRecipes([...recipes, newRecipe])
   }
 
-  function handleRecipeChange(id, change) {
+  function handleRecipeChange(id, recipe) {
     const newRecipes = [...recipes]
     const index = newRecipes.findIndex(r=> r.id===id)
     newRecipes[index] = recipe
@@ -59,14 +59,22 @@ function App() {
     if(selectedRecipeId!=null && selectedRecipeId===id) {
       setSelectedRecipeId(undefined)
     }
-    setRecipes(recipes.filter(r=>r.id!==id))
+    setRecipes(recipes.filter(recipe=>recipe.id!==id))
   }
 
   return ( 
     <RecipeContext.Provider value = {recipeContextValue} 
     >
-      <RecipeList recipes={recipes}  />
-      {selectedRecipe && <RecipeEdit recipe={selectedRecipe}/>}
+      <div className='flex min-h-screen bg-blue-500'>
+        <div className='w-1/2 border-r border-gray-900'>
+          <RecipeList recipes={recipes}  />
+        </div>
+
+        <div className='w-1/2 p-4'>
+          {selectedRecipe && <RecipeEdit recipe={selectedRecipe} />}  
+        </div>
+
+      </div>
     </RecipeContext.Provider>
   )
 }

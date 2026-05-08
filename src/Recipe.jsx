@@ -7,7 +7,7 @@ export default function Recipe(props) {
   const {handleRecipeSelect, handleRecipeDelete} = useContext(RecipeContext)
 
   const {
-    
+    id,
     name,
     cookTime,
     servings,

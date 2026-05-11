@@ -14,8 +14,8 @@ function handleChange(changes) {
 
 function handleIngredientChange(id, ingredient) {
   const newIngredients = [...recipe.ingredients]
-  const index = newIngredients.findIndex(r => r.d===id)
-  newIngredients[index] = Ingredient 
+  const index = newIngredients.findIndex(i => i.id===id)
+  newIngredients[index] = ingredient 
   handleChange({ingredients:newIngredients})
 }
 
@@ -82,6 +82,7 @@ function handleIngredientDelete(id) {
         </div>
 
         <br />
+
         <label>Ingredients</label>
         <div>
           <div>Name</div>
@@ -97,9 +98,9 @@ function handleIngredientDelete(id) {
         </div>
 
         <div>
-        <button className='bg-red-500 rounded-full p-1' 
-        onClick={() => handleIngredientAdd()}>Add Ingredient</button>
-      </div>
+          <button className='bg-red-500 rounded-full p-1' 
+           onClick={() => handleIngredientAdd()}>Add Ingredient</button>
+        </div>
 
       </div>
 
